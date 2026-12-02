@@ -313,6 +313,8 @@ PAGE = r"""<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cartographie IG</title>
+<!-- page intégrée en iframe sur asso-afig.fr : envoie sa hauteur à la page WordPress (même version que entreprises) -->
+<script src="https://cdn.jsdelivr.net/npm/iframe-resizer@4.3.7/js/iframeResizer.contentWindow.min.js" defer></script>
 <style>
 :root{--bg:#ffffff;--panel:#ffffff;--ink:#18181b;--muted:#71717a;--line:#e4e4e7;--accent:#4d7c0f;--accent-soft:#f1fadf;--brand:#a2d026;--hdr:#18181b;--hdr-ink:#ffffff;--hdr-muted:#a1a1aa;--warn:#92400e;--warn-bg:#fffbeb;--heat0:#f4f4f5;--heat1:#d9f99d;--heat2:#a3e635;--heat3:#65a30d;--heat4:#3f6212;--chip:#f4f4f5;--labo-bg:#f4f4f5;--team-bg:#fafafa}
 /* fond blanc par défaut, même si le système est en mode sombre ; thème sombre seulement avec data-theme="dark" */
