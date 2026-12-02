@@ -388,6 +388,9 @@ h1{font-size:24px;margin:0 0 4px} h2{font-size:19px;margin:28px 0 6px} h3{font-s
 .autres div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 dialog{border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);max-width:760px;width:calc(100% - 32px);padding:0}
 dialog::backdrop{background:rgba(0,0,0,.4)}
+/* en iframe, « vh » = hauteur de l'iframe (toute la page) : on utilise la hauteur de la fenêtre du site parent */
+html.embedded .matrice{max-height:calc(var(--vue-h,900px)*.78)}
+html.embedded .ville h3{position:static}
 .dlg{padding:18px} .close{float:right;background:none;border:0;font-size:22px;color:var(--muted);cursor:pointer}
 .theme{margin:8px 0} .pub{margin:6px 0;font-size:14px} a{color:var(--accent)}
 .spark{display:flex;align-items:flex-end;gap:2px;height:28px;margin:4px 0}.spark i{display:block;width:8px;background:var(--heat3);border-radius:2px 2px 0 0}
@@ -618,13 +621,39 @@ const ancreEq=(l,s)=>(l+'-'+s).replace(/[^A-Za-z0-9]+/g,'-').replace(/^-+|-+$/g,
 const URL_CARTE='https://afig-asso.github.io/cartographie/';
 const lienCarte=(l,s)=>`${URL_CARTE}?equipe=${encodeURIComponent(l+'/'+s).replace(/%2F/g,'/')}`;
 const dlg=$('#dlg'); dlg.addEventListener('click',ev=>{if(ev.target===dlg)fermer()});
+
+// --- page intégrée en iframe (site WordPress de l'AFIG, iframe-resizer) ---
+// L'iframe a la hauteur de toute la page : la page ne défile pas elle-même, c'est la page WordPress qui défile.
+// On demande donc au site parent de défiler, et on place la fiche dans la partie de l'iframe visible à l'écran.
+const EMB=(()=>{try{return window.self!==window.top}catch(e){return true}})();
+if(EMB)document.documentElement.classList.add('embedded');
+const vue={haut:0,h:0};  // partie de l'iframe visible dans la fenêtre du site parent (px, repère de l'iframe)
+const parent_=()=>EMB&&window.parentIFrame;
+function defiler(n){  // amène l'élément n en haut de l'écran
+ if(parent_()){const y=n.getBoundingClientRect().top+window.scrollY;parentIFrame.scrollToOffset(0,Math.max(0,y-16))}else n.scrollIntoView()}
+function placerFiche(){
+ if(!EMB||!dlg.open)return;
+ if(!vue.h){if(parent_())parentIFrame.scrollToOffset(0,0);return}  // pas encore d'information : on remonte en haut de l'iframe
+ dlg.style.margin='0 auto';dlg.style.bottom='auto';dlg.style.top=(vue.haut+16)+'px';dlg.style.maxHeight=Math.min(Math.max(vue.h,320)-32,920)+'px'}
+window.iFrameResizer={onReady(){parentIFrame.getPageInfo(p=>{
+ const haut=Math.max(0,p.scrollTop-p.offsetTop), bas=Math.min(p.iframeHeight,p.scrollTop+p.clientHeight-p.offsetTop);
+ vue.haut=haut;vue.h=Math.max(0,bas-haut);
+ document.documentElement.style.setProperty('--vue-h',p.clientHeight+'px');
+ placerFiche()})}};
+// liens internes (#annuaire, villes…) : en iframe, le défilement doit se faire dans la page WordPress
+document.addEventListener('click',ev=>{
+ const a=ev.target.closest&&ev.target.closest('a[href^="#"]');if(!a||!parent_())return;
+ const id=decodeURIComponent(a.getAttribute('href').slice(1));
+ if(EQ.some(x=>ancreEq(x.labo,x.sigle)===id))return;  // ancre d'équipe : géré par hashchange (fiche ou tuile)
+ const n=id&&document.getElementById(id);if(n){ev.preventDefault();defiler(n)}});
+
 // la fiche ouverte est dans l'adresse (#LJK-MAVERICK) ; fermer la fiche retire l'ancre
 const retirerAncre=()=>{const e=EQ.find(x=>x.id===dlg.dataset.eq);if(e&&'#'+ancreEq(e.labo,e.sigle)===location.hash)history.replaceState(null,'',location.pathname+location.search)};
 const fermer=()=>{dlg.close();retirerAncre()};
 dlg.addEventListener('close',retirerAncre);dlg.addEventListener('cancel',retirerAncre);
 // équipe avec fiche : la fiche s'ouvre ; sans fiche (annuaire seul) : défilement jusqu'à sa tuile (rendue après le chargement)
 const ficheDepuisAncre=()=>{const e=EQ.find(x=>'#'+ancreEq(x.labo,x.sigle)===location.hash);if(e){if(!(dlg.open&&dlg.dataset.eq===e.id))fiche(e.id);return}
- const n=location.hash.length>1&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(n)n.scrollIntoView()};
+ const n=location.hash.length>1&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(n)n.defiler()};
 window.addEventListener('hashchange',ficheDepuisAncre);
 // chaque section est rendue à part : une erreur dans l'une n'empêche pas les autres (ni l'ouverture de la fiche visée)
 function section(sels,f){try{f()}catch(err){console.error(err);sels.forEach(sel=>{const c=document.querySelector(sel);if(c)c.innerHTML='<p class="banner">Erreur d’affichage de cette section. Les autres parties de la page restent utilisables.</p>'})}}
@@ -645,7 +674,7 @@ function cellule(id,c,k){const e=EQ.find(x=>x.id===id),x=e[c][k],V=c==='st'?T:A;
  ${x.c.map(([pid,w,ex,kw])=>{const p=e.exemples[pid];if(!p)return '';return `<div class="contrib"><span class="src ${ex?'src-titre':'src-resume'}" title="contribution ${w}">${ex?'titre':'résumé'}</span>
   <div>${p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.titre)}</a>`:esc(p.titre)} <span class="meta">— ${esc(p.lieu)}, ${p.annee}${p.partiel?' · membre IG en partie':''}</span>
   <div class="kw"><span class="piste" style="width:40px"><i style="width:${Math.round(100*w/mx)}%"></i></span>mots-clés : <b>${esc(kw)}</b></div></div></div>`}).join('')}`;
- dlg.dataset.eq="";dlg.showModal();dlg.scrollTop=0}
+ dlg.dataset.eq="";dlg.showModal();dlg.scrollTop=0;placerFiche()}
 function liste(e,sc,V){const c=sc===e.st?'st':'sa';return Object.entries(sc).filter(([k])=>V[k]).sort((a,b)=>b[1].p-a[1].p).map(([k,x])=>{const ex=x.ex.map(i=>e.exemples[i]).filter(Boolean).map(p=>`• ${p.titre} (${p.annee})`).join('\n');
  return `<div title="${esc(detail(x))}${ex?'\n'+esc(ex):''}"><span class="piste"><i style="width:${Math.round(100*intensite(x,c))}%"></i></span>${esc(V[k].fr)}</div>`}).join('')}
 const LIB_IG={oui:'IG',partiel:'IG en partie',non:'hors IG',inconnu:'IG ?'};
@@ -675,7 +704,7 @@ function fiche(id){const e=EQ.find(x=>x.id===id); const s=e.stats; const ys=Obje
  <h3>Activité __DEBUT__-__FIN__</h3><p class="meta">${s.permanents_ig??'?'} permanents en IG${s.permanents_partiel?` (+ ${s.permanents_partiel} en partie)`:''} · ${s.publications??'?'} publications · lieux principaux : ${esc((s.lieux||[]).join(', '))}</p>
  <div class="spark" title="publications par an">${ys.map(([y,n])=>`<i style="height:${Math.max(2,26*n/mx)}px" title="${y} : ${n}"></i>`).join('')}</div>`;
  dlg.dataset.eq=e.id;const a='#'+ancreEq(e.labo,e.sigle);if(location.hash!==a)history.replaceState(null,'',a);
- if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+ if(!dlg.open)dlg.showModal();dlg.scrollTop=0;placerFiche()}
 // regroupement des colonnes : domaine principal, région, ou proximité thématique (calculée dans le générateur)
 const REG_COURT={'Île-de-France':'IDF','Auvergne-Rhône-Alpes':'ARA','Bretagne':'BRE','Hauts-de-France':'HDF','Grand Est':'GE',
  'Occitanie':'OCC','Bourgogne-Franche-Comté':'BFC',"Provence-Alpes-Côte d'Azur":'PACA','Nouvelle-Aquitaine':'NA'};
