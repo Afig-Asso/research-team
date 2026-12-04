@@ -277,9 +277,9 @@
                 "Thèmes": "Modélisation numérique de structures élancées, contact en friction, problème inverse des modèles élastiques.",
                 "Inria": null
             },
-            "MAVERICK": {
+            "MAVERICK/Graoumph": {
                 "Nom": "Models and Algorithms for Visualization and Rendering",
-                "URL": "https://team.inria.fr/maverick/",
+                "URL": "https://maverick.inria.fr/",
                 "Ville": "Montbonnot-Saint-Martin",
                 "Coordonnées": [
                     45.218,

@@ -20,7 +20,7 @@ Rem. Le fichier README.md est généré automatiquement à partir du fichier dat
 - [**ICUBE**](https://icube.unistra.fr/) : [IGG](https://igg.icube.unistra.fr/index.php?title=Accueil), [MIMESIS](https://team.inria.fr/mimesis/) (Strasbourg) 
 - [**IRISA**](https://www.irisa.fr/) : [COMBO](https://team.inria.fr/combo/), [EXPRESSION](https://www-expression.irisa.fr/presentation/), [Rainbow](https://team.inria.fr/rainbow/), [Seamless](https://team.inria.fr/seamless/), [VirtUs](https://team.inria.fr/virtus/) (Rennes) 
 - [**IRIT**](https://www.irit.fr/) : [REVA](https://www.irit.fr/departement/calcul-intensif-simulation-optimisation/reva/), [STORM](https://www.irit.fr/STORM/site/) (Toulouse) 
-- [**Inria**](https://www.inria.fr/fr) : [GraphDeco](https://team.inria.fr/graphdeco/), [Titane](https://team.inria.fr/titane/), [MIMESIS](https://team.inria.fr/mimesis/), [Seamless](https://team.inria.fr/seamless/), [COMBO](https://team.inria.fr/combo/), [Rainbow](https://team.inria.fr/rainbow/), [VirtUs](https://team.inria.fr/virtus/), [AVIZ](https://aviz.saclay.inria.fr/), [GeomeriX](https://team.inria.fr/geomerix/), [ELAN](https://team.inria.fr/elan/), [MAVERICK](https://team.inria.fr/maverick/), [CRAFT](https://team.inria.fr/craft/), [Kinetix](https://team.inria.fr/kinetix/), [MFX](https://mfx.loria.fr/), [PIXEL](https://pixel.inria.fr/), [Manao](https://manao.inria.fr/) 
+- [**Inria**](https://www.inria.fr/fr) : [GraphDeco](https://team.inria.fr/graphdeco/), [Titane](https://team.inria.fr/titane/), [MIMESIS](https://team.inria.fr/mimesis/), [Seamless](https://team.inria.fr/seamless/), [COMBO](https://team.inria.fr/combo/), [Rainbow](https://team.inria.fr/rainbow/), [VirtUs](https://team.inria.fr/virtus/), [AVIZ](https://aviz.saclay.inria.fr/), [GeomeriX](https://team.inria.fr/geomerix/), [ELAN](https://team.inria.fr/elan/), [MAVERICK/Graoumph](https://maverick.inria.fr/), [CRAFT](https://team.inria.fr/craft/), [Kinetix](https://team.inria.fr/kinetix/), [MFX](https://mfx.loria.fr/), [PIXEL](https://pixel.inria.fr/), [Manao](https://manao.inria.fr/) 
 - [**LAMA**](https://www.lama.univ-smb.fr/) : [LIMD](https://www.lama.univ-smb.fr/members/limd) (Le Bourget-du-Lac) 
 - [**LAMPA**](https://lampa.artsetmetiers.fr/) : [Réalités étendues](https://lampa.artsetmetiers.fr/interactions-humain-machine-et-cognition-dans-les-realites-etendues) (Laval) 
 - [**LIASD**](https://www.univ-paris8.fr/UR-Laboratoire-d-Intelligence-Artificielle-et-Semantique-des-Donnees-LIASD) : [PASTIS](https://informatique.up8.edu/pastis/) (Saint-Denis) 
@@ -32,7 +32,7 @@ Rem. Le fichier README.md est généré automatiquement à partir du fichier dat
 - [**LISIC**](https://lisic-prod.univ-littoral.fr/) : [SEPIA](https://lisic-prod.univ-littoral.fr/equipe/sepia/) (Calais) 
 - [**LISN**](https://www.lisn.upsaclay.fr/) : [AVIZ](https://aviz.saclay.inria.fr/) (Gif-sur-Yvette) 
 - [**LIX**](https://www.lix.polytechnique.fr/) : [GeomeriX](https://team.inria.fr/geomerix/), [VISTA](https://www.lix.polytechnique.fr/vista/) (Palaiseau) 
-- [**LJK**](https://www-ljk.imag.fr/) : [CRAFT](https://team.inria.fr/craft/), [ELAN](https://team.inria.fr/elan/), [Kinetix](https://team.inria.fr/kinetix/), [MAVERICK](https://team.inria.fr/maverick/) (Grenoble) 
+- [**LJK**](https://www-ljk.imag.fr/) : [CRAFT](https://team.inria.fr/craft/), [ELAN](https://team.inria.fr/elan/), [Kinetix](https://team.inria.fr/kinetix/), [MAVERICK/Graoumph](https://maverick.inria.fr/) (Grenoble) 
 - [**LORIA**](https://www.loria.fr/fr) : [MFX](https://mfx.loria.fr/), [PIXEL](https://pixel.inria.fr/) (Nancy) 
 - [**LS2N**](https://www.ls2n.fr/) : [IPI](https://www.ls2n.fr/equipes/ipi-image-perception-interaction/), [PACCE](https://www.ls2n.fr/equipes/pacce-perception-action-cognition-pour-la-conception-et-lergonomie/) (Nantes) 
 - [**LTCI**](https://www.telecom-paris.fr/fr/recherche/labos/traitement-information-ltci) : [IMAGES](https://www.telecom-paris.fr/fr/recherche/labos/traitement-information-ltci/equipes/images) (Palaiseau) 
@@ -106,7 +106,7 @@ Rem. Le fichier README.md est généré automatiquement à partir du fichier dat
     * Thèmes: _Acquisition et modélisation de doubles numériques volumétriques 3D et 4D d'humains et de sujets en mouvement (géométrie, apparence, mouvement), plateformes de capture multi-caméras Kinovis._ 
     * Ville: Montbonnot-Saint-Martin 
     * _Equipe commune Inria_ 
-  * **[MAVERICK](https://team.inria.fr/maverick/)** - Models and Algorithms for Visualization and Rendering 
+  * **[MAVERICK/Graoumph](https://maverick.inria.fr/)** - Models and Algorithms for Visualization and Rendering 
     * Correspondant: Thibault Tricard 
     * Thèmes: _Visualisation, Rendu expressif, Simulation d'éclairage, Scènes complexes._ 
     * Ville: Montbonnot-Saint-Martin 
@@ -325,7 +325,7 @@ Rem. Le fichier README.md est généré automatiquement à partir du fichier dat
   * **[AVIZ](https://aviz.saclay.inria.fr/)** - _Equipe commune avec LISN_ 
   * **[GeomeriX](https://team.inria.fr/geomerix/)** - _Equipe commune avec LIX_ 
   * **[ELAN](https://team.inria.fr/elan/)** - _Equipe commune avec LJK_ 
-  * **[MAVERICK](https://team.inria.fr/maverick/)** - _Equipe commune avec LJK_ 
+  * **[MAVERICK/Graoumph](https://maverick.inria.fr/)** - _Equipe commune avec LJK_ 
   * **[CRAFT](https://team.inria.fr/craft/)** - _Equipe commune avec LJK_ 
   * **[Kinetix](https://team.inria.fr/kinetix/)** - _Equipe commune avec LJK_ 
   * **[MFX](https://mfx.loria.fr/)** - _Equipe commune avec LORIA_ 
